@@ -1,0 +1,27 @@
+[project]
+name = "surgicai-place-baseline"
+version = "0.1.0"
+description = "Surrogate Place env + TD3/HER retraining baseline vs pretrained SurgicAI model"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    # Pinned close to what the pretrained final_model.zip was saved with
+    "numpy<2",
+    "gymnasium==0.29.1",
+    "stable-baselines3==2.2.1",
+    "torch>=2.1,<2.6",
+    "tensorboard",
+    "matplotlib",
+    "tqdm",
+    "rich",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
